@@ -3,72 +3,132 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Apple</title>
+  <title>Apple (Brasil)</title>
   <link rel="stylesheet" href="styles/reset.css">
   <link rel="stylesheet" href="styles/global.css">
 </head>
 <body>
-  <header>
-    <nav>
-      <ul>
-        <li>
-          <a href="https://www.apple.com/br/">
-            <img src="public/assets/apple_icon.svg" alt="ícone_da_apple">
+  <header class="global-header">
+    <nav class="nav-container">
+      <!-- Mobile Bar (Visible on mobile/tablet) -->
+      <div class="nav-mobile-bar">
+        <a href="https://www.apple.com/br/" class="nav-logo" aria-label="Apple">
+          <img src="public/assets/apple_icon.svg" alt="Apple" class="icon-svg">
+        </a>
+        <div class="nav-mobile-actions">
+          <a href="https://www.apple.com/br/" class="nav-icon-link" aria-label="Buscar">
+            <img src="public/assets/search_icon.svg" alt="Buscar" class="icon-svg">
+          </a>
+          <a href="https://www.apple.com/br/" class="nav-icon-link" aria-label="Sacola">
+            <img src="public/assets/cart_icon.svg" alt="Sacola" class="icon-svg">
+          </a>
+          <button class="nav-menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">
+            <span class="nav-menu-icon-line line-1"></span>
+            <span class="nav-menu-icon-line line-2"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation List -->
+      <ul class="nav-list" id="navList">
+        <li class="nav-item nav-item-logo desktop-only">
+          <a href="https://www.apple.com/br/" aria-label="Apple">
+            <img src="public/assets/apple_icon.svg" alt="Apple" class="icon-svg">
           </a>
         </li>
-        <li>Store</li>
-        <li>Mac</li>
-        <li>Iphone</li>
-        <li>Watch</li>
-        <li>Airpods</li>
-        <li>Tv & Home</li>
-        <li>Only on Apple</li>
-        <li>Accessories</li>
-        <li>Suport</li>
-        <li>
-          <a href="https://www.apple.com/br/">
-            <img src="public/assets/search_icon.svg" alt="ferramenta_de_busca">
+        <li class="nav-item"><a href="#">Store</a></li>
+        <li class="nav-item"><a href="#">Mac</a></li>
+        <li class="nav-item"><a href="#">iPad</a></li>
+        <li class="nav-item"><a href="#">iPhone</a></li>
+        <li class="nav-item"><a href="#">Watch</a></li>
+        <li class="nav-item"><a href="#">AirPods</a></li>
+        <li class="nav-item"><a href="#">TV &amp; Home</a></li>
+        <li class="nav-item"><a href="#">Only on Apple</a></li>
+        <li class="nav-item"><a href="#">Accessories</a></li>
+        <li class="nav-item"><a href="#">Support</a></li>
+        <li class="nav-item nav-item-search desktop-only">
+          <a href="https://www.apple.com/br/" aria-label="Buscar">
+            <img src="public/assets/search_icon.svg" alt="Buscar" class="icon-svg">
           </a>
         </li>
-        <li>
-          <a href="https://www.apple.com/br/">
-            <img src="public/assets/cart_icon.svg" alt="carrinho_de_compras">
+        <li class="nav-item nav-item-cart desktop-only">
+          <a href="https://www.apple.com/br/" aria-label="Sacola">
+            <img src="public/assets/cart_icon.svg" alt="Sacola" class="icon-svg">
           </a>
         </li>
       </ul>
     </nav>
   </header>
+
   <main>
+    <!-- Shopping Event Section -->
     <section class="main-section">
       <div class="text-wrapper">
         <h1>Apple Shopping Event</h1>
-        <h2>From November 25 to 28, get an Apple Gift<br/> Card when you buy an eligible product.<sub>1</sub></h2>
-        <a href="">Get an early look</a>
+        <h2>From November 25 to 28, get an Apple Gift<br class="desktop-br"/> Card when you buy an eligible product.<sub>1</sub></h2>
+        <a href="#" class="cta-link">Get an early look <span class="chevron" aria-hidden="true">&#8250;</span></a>
       </div>
-      <img src="public/assets/figure_frame1.png">
+      <div class="image-wrapper">
+        <img src="public/assets/figure_frame1.png" alt="Apple Shopping Event">
+      </div>
     </section>
+
+    <!-- Spirited Section -->
     <section class="spirited-section">
-      <div>
+      <div class="spirited-actors">
         <p>Will Ferrell</p>
         <p>Ryan Reynolds</p>
       </div>
-      <img src="public/assets/spirited.png" alt="spirited">
-      <div>
+      <div class="image-wrapper">
+        <img src="public/assets/spirited.png" alt="Spirited">
+      </div>
+      <div class="spirited-footer">
         <p>A new musical comedy based on a holiday classic.</p>
         <span>Now streaming</span>
       </div>
     </section>
+
+    <!-- iPhone 14 Section -->
     <section class="iphone-section">
       <div class="text-wrapper">
-        <h2>Iphone 14</h2>
+        <h2>iPhone 14</h2>
         <p>Big and Bigger</p>
         <div class="link-wrapper">
-          <a href="">Learn More</a>
-          <a href="">Buy</a>
+          <a href="#" class="cta-link">Learn More <span class="chevron" aria-hidden="true">&#8250;</span></a>
+          <a href="#" class="cta-link">Buy <span class="chevron" aria-hidden="true">&#8250;</span></a>
         </div>
       </div>
-      <img src="public/assets/iphone.png">
+      <div class="image-wrapper">
+        <img src="public/assets/iphone.png" alt="iPhone 14">
+      </div>
     </section>
   </main>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navList = document.getElementById('navList');
+    const header = document.querySelector('.global-header');
+
+    menuBtn?.addEventListener('click', () => {
+      const isOpen = navList.classList.toggle('nav-open');
+      menuBtn.classList.toggle('menu-open', isOpen);
+      header.classList.toggle('header-expanded', isOpen);
+      document.body.classList.toggle('menu-active', isOpen);
+      menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    // Close menu when clicking navigation link on mobile
+    navList?.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (navList.classList.contains('nav-open')) {
+          navList.classList.remove('nav-open');
+          menuBtn.classList.remove('menu-open');
+          header.classList.remove('header-expanded');
+          document.body.classList.remove('menu-active');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+  </script>
 </body>
 </html>
